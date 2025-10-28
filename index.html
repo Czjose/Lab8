@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Básica</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🔢 Calculadora Básica</h1>
+        <p class="description">Selecciona una operación del menú y completa los campos requeridos</p>
+        
+        <div class="menu-container">
+            <div class="form-group">
+                <label for="operation">Selecciona una operación:</label>
+                <select id="operation" name="operation">
+                    <option value="">-- Selecciona una operación --</option>
+                    <option value="suma">1. Suma de tres valores</option>
+                    <option value="cuadrado">2. Cuadrado de un número</option>
+                    <option value="promedio">3. Promedio de calificaciones</option>
+                    <option value="conversion">4. Conversión de unidades (metros)</option>
+                    <option value="comparacion">5. Comparación de dos valores</option>
+                </select>
+            </div>
+        </div>
+        
+        <!-- Formulario para Suma de tres valores -->
+        <div id="suma-form" class="operation-form">
+            <h2 class="operation-title">Suma de tres valores</h2>
+            <div class="input-group">
+                <div class="form-group">
+                    <label for="num1">Primer número:</label>
+                    <input type="number" id="num1" name="num1" min="0" step="any" placeholder="Ej: 10">
+                    <div class="error" id="error-num1">Por favor, ingresa un número válido (solo números positivos)</div>
+                </div>
+                <div class="form-group">
+                    <label for="num2">Segundo número:</label>
+                    <input type="number" id="num2" name="num2" min="0" step="any" placeholder="Ej: 15">
+                    <div class="error" id="error-num2">Por favor, ingresa un número válido (solo números positivos)</div>
+                </div>
+                <div class="form-group">
+                    <label for="num3">Tercer número:</label>
+                    <input type="number" id="num3" name="num3" min="0" step="any" placeholder="Ej: 19">
+                    <div class="error" id="error-num3">Por favor, ingresa un número válido (solo números positivos)</div>
+                </div>
+            </div>
+            <button id="btn-suma">Calcular Suma</button>
+        </div>
+        
+        <!-- Formulario para Cuadrado de un número -->
+        <div id="cuadrado-form" class="operation-form">
+            <h2 class="operation-title">Cuadrado de un número</h2>
+            <div class="form-group">
+                <label for="num-cuadrado">Número:</label>
+                <input type="number" id="num-cuadrado" name="num-cuadrado" step="any" placeholder="Ej: 7 o -7">
+                <div class="error" id="error-cuadrado">Por favor, ingresa un número válido</div>
+            </div>
+            <button id="btn-cuadrado">Calcular Cuadrado</button>
+        </div>
+        
+        <!-- Formulario para Promedio de calificaciones -->
+        <div id="promedio-form" class="operation-form">
+            <h2 class="operation-title">Promedio de calificaciones</h2>
+            <div class="form-group">
+                <label for="nombre">Nombre del estudiante:</label>
+                <input type="text" id="nombre" name="nombre" placeholder="Ej: Juan Pérez">
+                <div class="error" id="error-nombre">Por favor, ingresa un nombre válido</div>
+            </div>
+            <div class="input-group">
+                <div class="form-group">
+                    <label for="calif1">Calificación 1:</label>
+                    <input type="number" id="calif1" name="calif1" min="0" max="20" step="0.01" placeholder="0-20">
+                    <div class="error" id="error-calif1">Por favor, ingresa una calificación válida (0-20)</div>
+                </div>
+                <div class="form-group">
+                    <label for="calif2">Calificación 2:</label>
+                    <input type="number" id="calif2" name="calif2" min="0" max="20" step="0.01" placeholder="0-20">
+                    <div class="error" id="error-calif2">Por favor, ingresa una calificación válida (0-20)</div>
+                </div>
+                <div class="form-group">
+                    <label for="calif3">Calificación 3:</label>
+                    <input type="number" id="calif3" name="calif3" min="0" max="20" step="0.01" placeholder="0-20">
+                    <div class="error" id="error-calif3">Por favor, ingresa una calificación válida (0-20)</div>
+                </div>
+            </div>
+            <button id="btn-promedio">Calcular Promedio</button>
+        </div>
+        
+        <!-- Formulario para Conversión de unidades -->
+        <div id="conversion-form" class="operation-form">
+            <h2 class="operation-title">Conversión de unidades (metros)</h2>
+            <div class="form-group">
+                <label for="metros">Metros:</label>
+                <input type="number" id="metros" name="metros" min="0" step="any" placeholder="Ej: 500">
+                <div class="error" id="error-metros">Por favor, ingresa una cantidad válida (solo números positivos)</div>
+            </div>
+            <button id="btn-conversion">Convertir</button>
+        </div>
+        
+        <!-- Formulario para Comparación de dos valores -->
+        <div id="comparacion-form" class="operation-form">
+            <h2 class="operation-title">Comparación de dos valores</h2>
+            <div class="input-group">
+                <div class="form-group">
+                    <label for="comp1">Primer número:</label>
+                    <input type="number" id="comp1" name="comp1" step="any" placeholder="Ej: 15 o -8">
+                    <div class="error" id="error-comp1">Por favor, ingresa un número válido</div>
+                </div>
+                <div class="form-group">
+                    <label for="comp2">Segundo número:</label>
+                    <input type="number" id="comp2" name="comp2" step="any" placeholder="Ej: 8 o -15">
+                    <div class="error" id="error-comp2">Por favor, ingresa un número válido</div>
+                </div>
+            </div>
+            <button id="btn-comparacion">Comparar</button>
+        </div>
+        
+        <!-- Área de resultados -->
+        <div id="result" class="result">
+            <h3>Resultado:</h3>
+            <p id="result-text"></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
